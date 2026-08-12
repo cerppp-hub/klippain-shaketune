@@ -1,0 +1,22 @@
+name: Snapmaker U1 checks
+
+on:
+  push:
+    branches: [snapmaker-u1]
+  pull_request:
+    branches: [snapmaker-u1]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install pytest ruff
+      - run: ruff check shaketune/u1_tooling.py shaketune/version.py tests scripts/stage_bespok3d.py
+      - run: pytest -q tests

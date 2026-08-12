@@ -1,5 +1,14 @@
 # Klipper Shake&Tune plugin
 
+> [!IMPORTANT]
+> This fork's `snapmaker-u1` branch adapts Shake&Tune v6.0.0 for installation on the
+> Snapmaker U1 through Bespok3d. It automatically selects T0 before calibration,
+> reports deterministic upstream/package provenance without GitPython, and avoids
+> the conventional Linux installer that is incompatible with the U1 appliance.
+>
+> See [Snapmaker U1 installation and usage](./docs/SNAPMAKER_U1.md). The unmodified
+> upstream history remains available on the `main` branch.
+
 Shake&Tune is a Klipper plugin from the [Klippain](https://github.com/Frix-x/klippain) ecosystem, designed to create insightful visualizations to help you troubleshoot your mechanical problems and give you tools to better calibrate the input shaper filters on your 3D printer. It can be installed on any Klipper machine and is not limited to those using the full Klippain.
 
 Check out the **[detailed documentation here](./docs/README.md)**.

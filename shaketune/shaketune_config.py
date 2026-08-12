@@ -1,7 +1,9 @@
 # Shake&Tune: 3D printer analysis tools
 #
 # Copyright (C) 2024 Félix Boisselier <felix@fboisselier.fr> (Frix_x on Discord)
+# Copyright (C) 2026 Snapmaker U1 Shake&Tune adaptation contributors
 # Licensed under the GNU General Public License v3.0 (GPL-3.0)
+# Modified to use package-baked provenance for Bespok3d installations in 2026.
 #
 # File: shaketune_config.py
 # Description: Defines the ShakeTuneConfig class for handling configuration settings
@@ -10,7 +12,7 @@
 
 from pathlib import Path
 
-from .helpers.console_output import ConsoleOutput
+from .version import DISPLAY_VERSION
 
 KLIPPER_FOLDER = Path.home() / 'klipper'
 KLIPPER_LOG_FOLDER = Path.home() / 'printer_data/logs'
@@ -58,19 +60,7 @@ class ShakeTuneConfig:
 
     @staticmethod
     def get_git_version() -> str:
-        try:
-            from git import GitCommandError, Repo
-
-            # Get the absolute path of the script, resolving any symlinks
-            # Then get 1 times to parent dir to be at the git root folder
-            script_path = Path(__file__).resolve()
-            repo_path = script_path.parents[1]
-            repo = Repo(repo_path)
-            try:
-                version = repo.git.describe('--tags')
-            except GitCommandError:
-                version = repo.head.commit.hexsha[:7]  # If no tag is found, use the simplified commit SHA instead
-            return version
-        except Exception as e:
-            ConsoleOutput.print(f'Warning: unable to retrieve Shake&Tune version number: {e}')
-            return 'unknown'
+        # Bespok3d installs a verified package payload rather than a Git checkout. Return the
+        # provenance baked at package build time so console output and graph metadata are stable
+        # without GitPython or a .git directory on the printer.
+        return DISPLAY_VERSION

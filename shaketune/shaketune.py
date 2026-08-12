@@ -1,7 +1,9 @@
 # Shake&Tune: 3D printer analysis tools
 #
 # Copyright (C) 2024 Félix Boisselier <felix@fboisselier.fr> (Frix_x on Discord)
+# Copyright (C) 2026 Snapmaker U1 Shake&Tune adaptation contributors
 # Licensed under the GNU General Public License v3.0 (GPL-3.0)
+# Modified for Snapmaker U1 tool selection and Bespok3d packaging in 2026.
 #
 # File: shaketune.py
 # Description: Main class implementation for Shake&Tune, handling Klipper initialization and
@@ -24,6 +26,7 @@ from .graph_creators import GraphCreatorFactory
 from .helpers.console_output import ConsoleOutput
 from .shaketune_config import ShakeTuneConfig
 from .shaketune_process import ShakeTuneProcess
+from .u1_tooling import select_tool_zero
 
 DEFAULT_FOLDER = '~/printer_data/config/ShakeTune_results'
 DEFAULT_NUMBER_OF_RESULTS = 10
@@ -156,6 +159,7 @@ class ShakeTune:
     # ------------------------------------------------------------------------------------------
 
     def _cmd_helper(self, gcmd, graph_type: str, cmd_function: Callable) -> None:
+        self._select_u1_tool_zero(gcmd)
         ConsoleOutput.print(f'Shake&Tune version: {ShakeTuneConfig.get_git_version()}')
         gcreator = GraphCreatorFactory.create_graph_creator(graph_type, self._st_config)
         st_process = ShakeTuneProcess(
@@ -165,6 +169,9 @@ class ShakeTune:
             self.timeout,
         )
         cmd_function(gcmd, self._config, st_process)
+
+    def _select_u1_tool_zero(self, gcmd) -> None:
+        select_tool_zero(self._printer, gcmd, ConsoleOutput.print)
 
     def cmd_EXCITATE_AXIS_AT_FREQ(self, gcmd) -> None:
         self._cmd_helper(gcmd, 'static frequency', excitate_axis_at_freq)

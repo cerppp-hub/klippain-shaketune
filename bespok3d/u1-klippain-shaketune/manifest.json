@@ -1,0 +1,56 @@
+{
+  "name": "u1-klippain-shaketune",
+  "title": "Klippain Shake&Tune for U1",
+  "version": "6.0.0-u1.3",
+  "sw_version": "6.0.0",
+  "author": "Frix-x and contributors; Snapmaker U1 adaptation contributors",
+  "description": "Packages Klippain Shake&Tune 6.0.0 for the Snapmaker U1 vendor Klipper layout. Automatically selects T0 for the U1's e0_lis2dw accelerometer, installs dependencies offline, stores results in persistent userdata, and lets Bespok3d handle placement, restart, rollback, and removal.",
+  "tagline": "Shake&Tune vibration analysis adapted to the Snapmaker U1.",
+  "category": "calibration",
+  "channel": "stable",
+  "printer_specific": true,
+  "changelog": "doc/CHANGELOG.md",
+  "published_at": "2026-08-10",
+  "updated_at": "2026-08-12",
+  "min_daemon_version": "0.10.33",
+  "source": "https://github.com/cerppp-hub/klippain-shaketune/tree/snapmaker-u1",
+  "publisher": "LOCAL-UNSIGNED",
+  "provides": [
+    {
+      "service": "klippain-shaketune"
+    }
+  ],
+  "require": [],
+  "conflicts": [],
+  "requires": {
+    "capabilities": [
+      "klipper-generic"
+    ],
+    "variables": []
+  },
+  "permissions": [
+    "klipper-extra",
+    "klipper-config",
+    "restart"
+  ],
+  "install": {
+    "place": [
+      {
+        "class": "klipper-extra",
+        "src": "files/klipper/klippy/extras/shaketune"
+      },
+      {
+        "class": "klipper-config",
+        "src": "files/cfg/klipper/u1-klippain-shaketune.cfg"
+      }
+    ],
+    "restart": [
+      "klipper"
+    ]
+  },
+  "endpoints": [],
+  "conflict_resolutions": [],
+  "files": [],
+  "license": "https://github.com/cerppp-hub/klippain-shaketune/blob/snapmaker-u1/LICENSE",
+  "attributions": "# Attributions - U1 Klippain Shake&Tune\n\nKlippain Shake&Tune 6.0.0 is copyright Félix Boisselier (Frix-x) and contributors and is licensed under GPL-3.0-only. This package is based on upstream tag v6.0.0 at commit 354ee4be6db218715239f7b9411c2c37fdea23dd.\n\nThe Snapmaker U1 adaptation modifies the upstream Python source to provide deterministic version provenance and automatic T0 selection, and adds U1 configuration, Bespok3d packaging metadata, tests, and documentation. These modifications are copyright 2026 Snapmaker U1 Shake&Tune adaptation contributors and are distributed under GPL-3.0-only, matching upstream. The complete corresponding Python and configuration source is available in the public fork.\n\nThe b3-builder-baked python-zstandard 0.23.0 wheel is a separate BSD-3-Clause work, copyright 2016 Gregory Szorc, and carries its own licence text. NumPy and Matplotlib are not shipped by this package because the U1 firmware already provides them.\n"
+}
