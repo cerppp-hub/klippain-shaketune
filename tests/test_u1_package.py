@@ -19,7 +19,7 @@ def test_python_source_compiles() -> None:
 
 def test_manifest_and_provenance_match() -> None:
     manifest = json.loads((PACKAGE_ROOT / 'manifest.json').read_text(encoding='utf-8'))
-    assert manifest['version'] == '6.0.0-u1.4'
+    assert manifest['version'] == '6.0.0-u1.5'
     assert manifest['sw_version'] == '6.0.0'
     assert manifest['source'].endswith('/tree/snapmaker-u1')
     assert manifest['install']['restart'] == ['klipper']

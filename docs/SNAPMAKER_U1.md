@@ -14,6 +14,8 @@ update-manager ownership that the U1 appliance does not provide.
   Shake&Tune operation, waits for motion to settle, and verifies T0 is active.
 - Supports firmware 1.6.0's automatic LIS2DW/SC7A20 identification and resolves
   the detected physical accelerometer before recording.
+- Adapts recorded NumPy samples to firmware 1.6.0's restored raw-client graph
+  conversion interface while retaining compatibility with the firmware 1.5.2 path.
 - Reports `v6.0.0 (upstream 354ee4b) - adapted for Snapmaker U1 via Bespok3d`
   with the installed package version, without requiring GitPython or a Git checkout.
 - Stores graphs and optional raw data under

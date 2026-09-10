@@ -1,5 +1,11 @@
 # Changelog
 
+## 6.0.0-u1.5 - 2026-09-10
+
+- Adapt decoded NumPy measurements to firmware 1.6.0's restored raw accelerometer-client interface.
+- Preserve the direct NumPy path used by firmware 1.5.2 and compatible upstream Klipper versions.
+- Fix X and Y graph generation failing with `numpy.ndarray` missing the `msgs` attribute.
+
 ## 6.0.0-u1.4 - 2026-09-10
 
 - Support Snapmaker U1 firmware 1.6.0's `sensor_accelerometer_identify` wrapper.
