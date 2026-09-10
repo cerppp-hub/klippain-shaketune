@@ -21,7 +21,7 @@ def select_tool_zero(printer, gcmd, output) -> None:
     selected_extruder = toolhead.get_extruder()
     if selected_extruder.get_name() != U1_REQUIRED_EXTRUDER:
         raise gcmd.error(
-            'Shake&Tune requires T0 because the U1 resonance accelerometer is e0_lis2dw; '
+            'Shake&Tune requires T0 because the U1 resonance accelerometer is on toolhead 0; '
             f'automatic selection failed and {selected_extruder.get_name()} is still active'
         )
     output('Shake&Tune U1: T0 selected successfully')

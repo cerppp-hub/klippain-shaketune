@@ -1,7 +1,9 @@
 # Shake&Tune: 3D printer analysis tools
 #
 # Copyright (C) 2024 Félix Boisselier <felix@fboisselier.fr> (Frix_x on Discord)
+# Copyright (C) 2026 Snapmaker U1 Shake&Tune adaptation contributors
 # Licensed under the GNU General Public License v3.0 (GPL-3.0)
+# Modified for Snapmaker U1 firmware 1.6 accelerometer identification in 2026.
 #
 # File: axes_map_calibration.py
 # Description: Provides a command for calibrating the axes map of a 3D printer using an accelerometer.
@@ -34,8 +36,18 @@ def axes_map_calibration(gcmd, config, st_process: ShakeTuneProcess) -> None:
     k_accelerometer = printer.lookup_object(accel_chip, None)
     if k_accelerometer is None:
         raise gcmd.error('Multi-accelerometer configurations are not supported for this macro!')
+    physical_accelerometer = Accelerometer.resolve_klipper_accelerometer(k_accelerometer)
     pconfig = printer.lookup_object('configfile')
-    current_axes_map = pconfig.status_raw_config[accel_chip].get('axes_map', None)
+    physical_sensor_name = getattr(physical_accelerometer, 'name', None)
+    physical_config_name = None
+    if physical_sensor_name is not None:
+        for sensor_type in ('lis2dw', 'sc7a20', 'adxl345', 'mpu9250'):
+            candidate = f'{sensor_type} {physical_sensor_name}'
+            if candidate in pconfig.status_raw_config:
+                physical_config_name = candidate
+                break
+    config_name = physical_config_name or accel_chip
+    current_axes_map = pconfig.status_raw_config[config_name].get('axes_map', None)
     accelerometer = Accelerometer(k_accelerometer, printer.get_reactor())
 
     toolhead_info = toolhead.get_status(systime)

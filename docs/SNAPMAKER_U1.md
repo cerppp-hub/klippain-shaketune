@@ -12,8 +12,10 @@ update-manager ownership that the U1 appliance does not provide.
   missing `zstandard` dependency into the package.
 - Selects physical tool T0 with the U1-native `T0 A0` command before every
   Shake&Tune operation, waits for motion to settle, and verifies T0 is active.
-- Reports `v6.0.0 (upstream 354ee4b) - adapted for Snapmaker U1 via Bespok3d
-  (package 6.0.0-u1.3)` without requiring GitPython or a Git checkout on the printer.
+- Supports firmware 1.6.0's automatic LIS2DW/SC7A20 identification and resolves
+  the detected physical accelerometer before recording.
+- Reports `v6.0.0 (upstream 354ee4b) - adapted for Snapmaker U1 via Bespok3d`
+  with the installed package version, without requiring GitPython or a Git checkout.
 - Stores graphs and optional raw data under
   `/userdata/gcodes/ShakeTune_results`, which survives reboot and firmware overlay
   refreshes.

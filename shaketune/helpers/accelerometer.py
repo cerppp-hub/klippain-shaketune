@@ -1,7 +1,9 @@
 # Shake&Tune: 3D printer analysis tools
 #
 # Copyright (C) 2024 Félix Boisselier <felix@fboisselier.fr> (Frix_x on Discord)
+# Copyright (C) 2026 Snapmaker U1 Shake&Tune adaptation contributors
 # Licensed under the GNU General Public License v3.0 (GPL-3.0)
+# Modified for Snapmaker U1 firmware 1.6 accelerometer identification in 2026.
 #
 # File: accelerometer.py
 # Description: Provides a custom and internal Shake&Tune Accelerometer helper that interfaces
@@ -266,12 +268,28 @@ class MeasurementsManager:
 
 class Accelerometer:
     def __init__(self, klipper_accelerometer, k_reactor):
-        self._k_accelerometer = klipper_accelerometer
+        self._k_accelerometer = self.resolve_klipper_accelerometer(klipper_accelerometer)
         self._k_reactor = k_reactor
         self._bg_client = None
         self._measurements_manager: MeasurementsManager = None
         self._samples_ready = False
         self._sample_error = None
+
+    @staticmethod
+    def resolve_klipper_accelerometer(klipper_accelerometer):
+        """Resolve Snapmaker 1.6's sensor-identification proxy to its physical chip."""
+        if hasattr(klipper_accelerometer, 'start_internal_client'):
+            return klipper_accelerometer
+
+        identified = getattr(klipper_accelerometer, 'sensor_identified', None)
+        if identified is not None and hasattr(identified, 'start_internal_client'):
+            return identified
+
+        name = getattr(klipper_accelerometer, 'name', type(klipper_accelerometer).__name__)
+        raise AttributeError(
+            f"Accelerometer '{name}' has not identified a supported physical sensor; "
+            'check the U1 toolhead accelerometer connection and restart Klipper'
+        )
 
     @staticmethod
     def find_axis_accelerometer(printer, axis: str = 'xy'):

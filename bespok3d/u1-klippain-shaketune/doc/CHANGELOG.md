@@ -1,5 +1,12 @@
 # Changelog
 
+## 6.0.0-u1.4 - 2026-09-10
+
+- Support Snapmaker U1 firmware 1.6.0's `sensor_accelerometer_identify` wrapper.
+- Resolve either identified LIS2DW or SC7A20 sensor before starting a Shake&Tune measurement.
+- Use the detected physical sensor's axis mapping during axes-map calibration.
+- Report a focused sensor-identification error instead of the wrapper's missing `start_internal_client` attribute.
+
 ## 6.0.0-u1.3 - 2026-08-12
 
 - Automatically select physical tool T0 through the U1-native `T0 A0` command before every Shake&Tune operation.
