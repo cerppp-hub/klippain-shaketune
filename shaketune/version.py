@@ -7,7 +7,7 @@
 
 UPSTREAM_VERSION = 'v6.0.0'
 UPSTREAM_COMMIT = '354ee4b'
-U1_PACKAGE_VERSION = '6.0.0-u1.5'
+U1_PACKAGE_VERSION = '6.0.0-u1.6'
 DISPLAY_VERSION = (
     f'{UPSTREAM_VERSION} (upstream {UPSTREAM_COMMIT}) - adapted for Snapmaker U1 via Bespok3d '
     f'(package {U1_PACKAGE_VERSION})'

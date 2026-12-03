@@ -21,6 +21,7 @@ from .commands import (
     compare_belts_responses,
     create_vibrations_profile,
     excitate_axis_at_freq,
+    regenerate_last_shaper_graphs,
 )
 from .graph_creators import GraphCreatorFactory
 from .helpers.console_output import ConsoleOutput
@@ -52,6 +53,9 @@ ST_COMMANDS = {
     'CREATE_VIBRATIONS_PROFILE': (
         'Run a series of motions to find speed/angle ranges where the printer could be '
         'exposed to VFAs to optimize your slicer speed profiles and TMC driver parameters'
+    ),
+    'REGENERATE_LAST_SHAPER_GRAPHS': (
+        'Regenerate graphs from the latest saved X and Y input-shaper calibration data'
     ),
 }
 
@@ -99,6 +103,11 @@ class ShakeTune:
             ('COMPARE_BELTS_RESPONSES', self.cmd_COMPARE_BELTS_RESPONSES, ST_COMMANDS['COMPARE_BELTS_RESPONSES']),
             ('AXES_SHAPER_CALIBRATION', self.cmd_AXES_SHAPER_CALIBRATION, ST_COMMANDS['AXES_SHAPER_CALIBRATION']),
             ('CREATE_VIBRATIONS_PROFILE', self.cmd_CREATE_VIBRATIONS_PROFILE, ST_COMMANDS['CREATE_VIBRATIONS_PROFILE']),
+            (
+                'REGENERATE_LAST_SHAPER_GRAPHS',
+                self.cmd_REGENERATE_LAST_SHAPER_GRAPHS,
+                ST_COMMANDS['REGENERATE_LAST_SHAPER_GRAPHS'],
+            ),
         ]
 
         # Register Shake&Tune's measurement commands using the official Klipper API (gcode.register_command)
@@ -158,8 +167,9 @@ class ShakeTune:
     # ------------------------------------------------------------------------------------------
     # ------------------------------------------------------------------------------------------
 
-    def _cmd_helper(self, gcmd, graph_type: str, cmd_function: Callable) -> None:
-        self._select_u1_tool_zero(gcmd)
+    def _cmd_helper(self, gcmd, graph_type: str, cmd_function: Callable, select_tool: bool = True) -> None:
+        if select_tool:
+            self._select_u1_tool_zero(gcmd)
         ConsoleOutput.print(f'Shake&Tune version: {ShakeTuneConfig.get_git_version()}')
         gcreator = GraphCreatorFactory.create_graph_creator(graph_type, self._st_config)
         st_process = ShakeTuneProcess(
@@ -187,3 +197,6 @@ class ShakeTune:
 
     def cmd_CREATE_VIBRATIONS_PROFILE(self, gcmd) -> None:
         self._cmd_helper(gcmd, 'vibrations profile', create_vibrations_profile)
+
+    def cmd_REGENERATE_LAST_SHAPER_GRAPHS(self, gcmd) -> None:
+        self._cmd_helper(gcmd, 'input shaper', regenerate_last_shaper_graphs, select_tool=False)

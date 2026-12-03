@@ -16,6 +16,8 @@ update-manager ownership that the U1 appliance does not provide.
   the detected physical accelerometer before recording.
 - Adapts recorded NumPy samples to firmware 1.6.0's restored raw-client graph
   conversion interface while retaining compatibility with the firmware 1.5.2 path.
+- Adds `REGENERATE_LAST_SHAPER_GRAPHS` to rebuild graphs from the newest saved X
+  and Y input-shaper measurements after an automatic graph-generation failure.
 - Reports `v6.0.0 (upstream 354ee4b) - adapted for Snapmaker U1 via Bespok3d`
   with the installed package version, without requiring GitPython or a Git checkout.
 - Stores graphs and optional raw data under
@@ -47,6 +49,12 @@ COMPARE_BELTS_RESPONSES
 The package selects T0 automatically. If T0 cannot be verified, it stops before
 collecting accelerometer data. Review the generated graphs before changing the
 Snapmaker-managed input-shaper values.
+
+If calibration finishes without creating a graph, run
+`REGENERATE_LAST_SHAPER_GRAPHS` from the console or Shake&Tune macro list. It
+uses the newest saved X and Y `.stdata` files and preserves them after recovery.
+If an axis graph already generated successfully, its raw data may already have
+been removed unless `keep_raw_data` was enabled before calibration.
 
 ## Building the Bespok3d package
 

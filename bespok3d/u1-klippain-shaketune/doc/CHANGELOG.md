@@ -1,5 +1,11 @@
 # Changelog
 
+## 6.0.0-u1.6 - 2026-12-03
+
+- Add `REGENERATE_LAST_SHAPER_GRAPHS` to rebuild the latest saved X and Y input-shaper graphs after graph-generation failures.
+- Preserve source `.stdata` files while regenerating, so recovery can be repeated.
+- Report missing axis data clearly when a prior successful graph already removed its raw measurements.
+
 ## 6.0.0-u1.5 - 2026-09-10
 
 - Adapt decoded NumPy measurements to firmware 1.6.0's restored raw accelerometer-client interface.
