@@ -56,6 +56,10 @@ uses the newest saved X and Y `.stdata` files and preserves them after recovery.
 If an axis graph already generated successfully, its raw data may already have
 been removed unless `keep_raw_data` was enabled before calibration.
 
+Firmware 1.6 graph conversion is detected from the calibrator's raw-data
+converter, so wrapped firmware implementations are handled along with the
+unwrapped API.
+
 ## Building the Bespok3d package
 
 Run the staging script from the repository root:

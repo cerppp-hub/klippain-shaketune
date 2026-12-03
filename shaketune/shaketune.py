@@ -10,7 +10,7 @@
 #              loading of the plugin, and the registration of the tuning commands
 
 
-import importlib
+import importlib.util
 import os
 from pathlib import Path
 from typing import Callable

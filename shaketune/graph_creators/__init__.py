@@ -31,6 +31,12 @@ class _RawAccelerometerDataAdapter:
 
 
 def _expects_raw_accelerometer_client(shaper_calibrate):
+    # Snapmaker's firmware 1.6 calibrator exposes this converter because it
+    # expects a raw client with .msgs. Checking the method's bytecode as a
+    # fallback handles wrapped/compiled implementations whose co_names hide
+    # the call to _array_from_raw.
+    if callable(getattr(shaper_calibrate, '_array_from_raw', None)):
+        return True
     method = shaper_calibrate.process_accelerometer_data
     code = getattr(method, '__code__', None)
     return code is not None and '_array_from_raw' in code.co_names

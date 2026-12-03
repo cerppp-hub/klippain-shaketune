@@ -5,6 +5,7 @@
 - Add `REGENERATE_LAST_SHAPER_GRAPHS` to rebuild the latest saved X and Y input-shaper graphs after graph-generation failures.
 - Preserve source `.stdata` files while regenerating, so recovery can be repeated.
 - Report missing axis data clearly when a prior successful graph already removed its raw measurements.
+- Detect firmware 1.6 raw-client conversion by the presence of `_array_from_raw`, including wrapped implementations, so saved NumPy samples are adapted before graph processing.
 
 ## 6.0.0-u1.5 - 2026-09-10
 
